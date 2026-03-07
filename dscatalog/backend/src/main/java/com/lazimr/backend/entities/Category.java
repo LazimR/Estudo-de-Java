@@ -1,14 +1,27 @@
 
 package com.lazimr.backend.entities;
 
+import jakarta.persistence.*;
+
+import java.io.Serializable;
+
 /**
  *
  * @author lrodr
  */
-public class Category {
+@Entity
+@Table(name = "tb_category")
+public class Category implements Serializable {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
     private String name;
-    
+
+    protected Category(){
+
+    }
+
     public Category(Long id, String name){
         this.id = id;
         this.name = name;
@@ -51,11 +64,7 @@ public class Category {
         }
         Category other = (Category) obj;
         if(id == null){
-            if(other.id != null){
-                return false;
-            }
-        }else if(!id.equals(other.id))
-            return false;
-        return true;
+            return other.id == null;
+        }else return id.equals(other.id);
     }
 }
