@@ -4,6 +4,7 @@ import com.lazimr.backend.entities.Category;
 
 import java.io.Serializable;
 import java.util.Objects;
+import java.util.Optional;
 
 public class CategoryDTO implements Serializable {
 
@@ -20,6 +21,9 @@ public class CategoryDTO implements Serializable {
     public CategoryDTO(Category entity){
         this.id = entity.getId();
         this.name = entity.getName();
+    }
+
+    public CategoryDTO(Optional<Category> byId) {
     }
 
     public Long getId() {
